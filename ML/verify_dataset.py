@@ -42,4 +42,15 @@ print("\n--- EXEMPLU 0: STARE INIȚIALĂ (X_train[0]) ---")
 print(render_ascii(X_train[0, 0]))
 print("\n--- EXEMPLU 0: STARE FINALĂ DUPĂ 8 PAȘI (Y_train[0]) ---")
 print(render_ascii(Y_train[0, 0]))
+train_hashes = {x.tobytes() for x in X_train}
+val_hashes = {x.tobytes() for x in X_val}
+test_hashes = {x.tobytes() for x in X_test}
+
+assert len(train_hashes) == len(X_train), "Duplicate în X_train!"
+assert len(val_hashes) == len(X_val), "Duplicate în X_val!"
+assert len(test_hashes) == len(X_test), "Duplicate în X_test!"
+assert len(train_hashes & val_hashes) == 0, "Suprapunere între train și val!"
+assert len(train_hashes & test_hashes) == 0, "Suprapunere între train și test!"
+assert len(val_hashes & test_hashes) == 0, "Suprapunere între val și test!"
+print("✅ 0 duplicate interne și 0 suprapuneri între train / val / test!")
 print("\n✅ TOATE VERIFICĂRILE AU TRECUT CU SUCCES!")
